@@ -20,7 +20,7 @@ ul { list-style:none; padding:0; margin:0; }
 li { padding:14px; margin-bottom:10px; border-radius:20px; background:#fff; box-shadow:0 4px 8px rgba(0,0,0,0.1); display:flex; justify-content:space-between; align-items:center; touch-action: pan-y; }
 li.completed .name { color:#aaa; text-decoration: line-through; } /* 名前だけ横線 */
 li div { display:flex; gap:6px; }
-/* ボタンの絵文字は横線入らない + サイズ1.5倍 */
+/* ボタンの絵文字は横線入らない */
 li div button.toggle,
 li div button.delete,
 li div button.move {
@@ -29,7 +29,7 @@ li div button.move {
   border-radius: 0;
   padding: 0;
   width: auto;
-  font-size: 22px; /* 元18px → 1.2倍 */
+  font-size: 18px;
   cursor: pointer;
 }
 .clear-btn { margin-top:8px; padding:6px 12px; border:none; border-radius:12px; background:#ccc; cursor:pointer; }
@@ -93,10 +93,9 @@ function render() {
     li.querySelector('.delete').addEventListener('click',()=>deleteItem(item.id));
     li.querySelector('.move').addEventListener('click',()=>moveItem(item.id));
 
-    // Hammer.js はタップ反応改善のため無効化済み
-    // const hammer = new Hammer(li);
-    // hammer.on('swipeleft',()=>deleteItem(item.id));
-    // hammer.on('swiperight',()=>moveItem(item.id));
+    const hammer = new Hammer(li);
+    hammer.on('swipeleft',()=>deleteItem(item.id));
+    hammer.on('swiperight',()=>moveItem(item.id));
   });
 }
 
